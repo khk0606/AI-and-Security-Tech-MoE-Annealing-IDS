@@ -1,0 +1,47 @@
+{
+  "evaluation": 11,
+  "features": [
+    "TCP_WIN_MAX_IN",
+    "PROTOCOL",
+    "TCP_WIN_MAX_OUT",
+    "DNS_QUERY_TYPE",
+    "LONGEST_FLOW_PKT",
+    "IN_BYTES",
+    "CLIENT_TCP_FLAGS",
+    "SERVER_TCP_FLAGS",
+    "RETRANSMITTED_IN_PKTS",
+    "MIN_IP_PKT_LEN",
+    "FLOW_DURATION_MILLISECONDS",
+    "SRC_TO_DST_AVG_THROUGHPUT"
+  ],
+  "feature_indices": [
+    0,
+    2,
+    3,
+    6,
+    7,
+    8,
+    10,
+    11,
+    12,
+    13,
+    16,
+    18
+  ],
+  "n_features": 12,
+  "cost": 0.6,
+  "violation": 0.0,
+  "feasible": true,
+  "performance_feasible": true,
+  "within_feature_bounds": true,
+  "sigma": 0.3657158199959149,
+  "budget_progress": 0.6875,
+  "reason": "gaussian",
+  "round": 3,
+  "metrics": {
+    "recall": 0.968731689128003,
+    "fpr": 0.0014995712369630385,
+    "route_fraction": 0.009200134670912224
+  },
+  "new_best": true
+}

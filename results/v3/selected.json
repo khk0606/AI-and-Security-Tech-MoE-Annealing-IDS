@@ -1,0 +1,32 @@
+{
+  "evaluation": 7,
+  "features": [
+    "L4_DST_PORT",
+    "MIN_IP_PKT_LEN",
+    "DNS_QUERY_TYPE",
+    "LONGEST_FLOW_PKT"
+  ],
+  "feature_indices": [
+    0,
+    2,
+    3,
+    10
+  ],
+  "n_features": 4,
+  "cost": 0.2,
+  "violation": 0.0,
+  "feasible": true,
+  "performance_feasible": true,
+  "within_feature_bounds": true,
+  "sigma": 0.5468727057042106,
+  "budget_progress": 0.4375,
+  "reason": "gaussian",
+  "round": 2,
+  "metrics": {
+    "recall": 0.9989659807672423,
+    "fpr": 0.0005088216181753534,
+    "route_fraction": 0.0006423871337380566
+  },
+  "new_best": true,
+  "initial_k": 4
+}

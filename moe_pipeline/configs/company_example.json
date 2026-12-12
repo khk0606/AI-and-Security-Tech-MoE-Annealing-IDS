@@ -1,0 +1,45 @@
+{
+  "target": "is_attack",
+  "positive_label": "attack",
+  "exclude_columns": [
+    "row_id"
+  ],
+  "feature_columns": null,
+  "feature_groups": {
+    "전송량": [
+      "bytes_sent",
+      "packet_count"
+    ],
+    "시간": [
+      "session_seconds"
+    ],
+    "통신정보": [
+      "protocol_name",
+      "client_ip"
+    ]
+  },
+  "frequency_columns": [
+    "client_ip"
+  ],
+  "categorical_columns": [
+    "protocol_name"
+  ],
+  "numeric_columns": [
+    "bytes_sent",
+    "packet_count",
+    "session_seconds"
+  ],
+  "random_state": 42,
+  "n_repeats": 3,
+  "expert_params": {
+    "max_depth": 20,
+    "min_samples_leaf": 2,
+    "class_weight": "balanced"
+  },
+  "gate_params": {
+    "max_iter": 100,
+    "max_leaf_nodes": 15,
+    "learning_rate": 0.05,
+    "l2_regularization": 1.0
+  }
+}

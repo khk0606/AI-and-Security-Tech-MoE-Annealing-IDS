@@ -1,0 +1,10 @@
+{
+  "max_train_rows": null,
+  "random_state": 42,
+  "max_fpr": 0.002,
+  "model_params": {
+    "max_depth": 20,
+    "min_samples_leaf": 2,
+    "class_weight": "balanced"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "max_fpr": 0.002,
+  "max_recall_drop": 0.005,
+  "min_recall": 0.95,
+  "min_route_recall": 0.995,
+  "calibration_route_recall": 0.999,
+  "max_route_candidates": 256
+}
