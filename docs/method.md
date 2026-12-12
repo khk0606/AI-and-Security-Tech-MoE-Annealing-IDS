@@ -92,4 +92,4 @@ HGB는 히스토그램 기반 그래디언트 부스팅 모델이다. 2단계로
 - [MoE](../moe_pipeline/adaptive_moe.py) · [변수 순위](../results/v3/moe_ranking.csv)
 - [어닐링](../moe_pipeline/annealing.py) · [19개 시작](../results/v3/search_start_19.csv) · [4개 시작](../results/v3/search_start_4.csv)
 - [최종 선택](../results/v3/selected.json) · [임계값 보정](../moe_pipeline/calibration.py)
-- [2단계 추론](../moe_pipeline/selective_detector.py) · [테스트 결과](../results/v3/comparison.csv)
+- [2단계 추론](../moe_pipeline/selective_detector.py)

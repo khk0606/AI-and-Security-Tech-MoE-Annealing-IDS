@@ -2,8 +2,6 @@
 
 Can a network intrusion detector make most decisions with a small set of NetFlow features? This project uses a mixture of experts (MoE) to rank 34 inputs, then searches the top 20 for a small subset to use in a first-stage decision tree. Only flows with an intermediate attack score go to a second-stage histogram gradient boosting model (HGB) using all 34 inputs.
 
-[연구 방법 및 변수 설명 (한국어)](docs/method.md) · [v2 fold results](results/v2/fold_comparison.csv) · [v3 model comparison](results/v3/comparison.csv)
-
 ## Architecture
 
 ![Variable-size feature search and two-stage inference for NF-UNSW-NB15-v2 fold 3](docs/architecture.svg)
