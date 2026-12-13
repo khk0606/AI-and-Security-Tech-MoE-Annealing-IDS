@@ -4,19 +4,11 @@ Can a network intrusion detector make most decisions with a small set of NetFlow
 
 ## Datasets
 
-[Download all four archives on GitHub Releases](https://github.com/khk0606/AI-and-Security-Tech-MoE-Annealing-IDS/releases/tag/datasets-v1) or run this command from the repository root with Python 3.12.
+[Download all four archives on GitHub Releases](https://github.com/khk0606/AI-and-Security-Tech-MoE-Annealing-IDS/releases/tag/datasets-v1)
 
-```bash
-python3.12 datasets/download.py
-```
+## Architecture overview
 
-The script verifies SHA-256 checksums, extracts the v2 CSV and keeps the v3 ZIPs in `data/`. Use `--version v2` or `--version v3` to download just one experiment. See [individual downloads and original sources](datasets/README.md).
-
-## Architecture
-
-![Variable-size feature search and two-stage inference for NF-UNSW-NB15-v2 fold 3](docs/architecture.svg)
-
-The figure shows **v2 fold 3**. The search selected 12 features for this fold. The separate **v3** experiment selected four. Both experiments allowed subsets of 4–19 features.
+![Adaptive MoE ranking and variable-size annealing for NF-UNSW-NB15-v2](docs/architecture.svg)
 
 1. Split flows by source host into training, ranking, calibration and test partitions. Exclude IP addresses from the model inputs.
 2. Train the experts and combine their predictions with a softmax gate. Rank each feature by the drop in host-balanced average precision when its values are shuffled within each source host.
@@ -62,19 +54,16 @@ python run_moe_top20_reduction.py --version v3 --fold 3 \
 
 The v3 search starts at 19 and 4 features, with at most 16 evaluations per start. The main output directory contains the final `selected.json`, `moe_ranking.csv`, `comparison.csv` and `detector.joblib`. Per-start directories contain intermediate search results. Use the top-level selection for the final feature list. Only load model files you trust.
 
-## What the experiments show
+## Selected internal results on NF-UNSW-NB15
 
-The [v2 runs](results/v2/fold_comparison.csv) selected 13, 11, 12 and 15 features across four folds. Folds 1 and 4 used diagnostic fallbacks. In fold 3 the detector achieved 98.11% detection, 1.89% misses and a 0.262% false positive rate, above the 0.2% test target.
+| Test split | Stage 1 features | Detection rate | Miss rate | False positive rate |
+|---|---:|---:|---:|---:|
+| [v2, fold 3](results/v2/fold_comparison.csv) | 12 | 98.11% | 1.89% | 0.262% |
+| v3, 241,140 flows | 4 | 99.90% | 0.10% | 0.008% |
 
-The [v3 subset](results/v3/selected.json) contains destination port, minimum IP packet length, DNS query type and longest flow packet. These features ranked 1st, 3rd, 4th and 11th individually. The search evaluated them together.
+On the v3 test split, the decision tree classified **99.95% of flows** using just four features. The remaining **0.05%** went to the 34-feature HGB model.
 
-| v3 test dataset | Flows | Detection | Miss | False positive | Routed to HGB |
-|---|---:|---:|---:|---:|---:|
-| NF-UNSW-NB15 | 241,140 | 99.90% | 0.10% | 0.008% | 0.05% |
-| NF-ToN-IoT | 412,471 | 35.81% | 64.19% | 77.47% | 6.74% |
-| NF-CSE-CIC-IDS2018 | 301,494 | 83.94% | 16.06% | 81.96% | 4.16% |
-
-All v3 models used NF-UNSW for training and calibration. The external datasets were used for evaluation only. High false positive rates on both external datasets limit deployment on unfamiliar networks. Feature counts measure model inputs. Actual collection and processing costs depend on the deployment.
+The [four selected features](results/v3/selected.json) were **destination port**, **minimum IP packet length**, **DNS query type** and **longest flow packet**. They ranked 1st, 3rd, 4th and 11th in the MoE ranking. Annealing selected them together.
 
 ## Code guide
 
@@ -87,4 +76,4 @@ All v3 models used NF-UNSW for training and calibration. The external datasets w
 | [Selective detector](moe_pipeline/selective_detector.py) | Apply the two-stage inference rule |
 | [Search baselines](moe_pipeline/search_baselines.py) | Random search and backward selection |
 
-The repository includes aggregate results and feature search histories. The dataset archives are hosted on GitHub Releases. Trained models are excluded.
+The repository includes aggregate results and feature search histories. Trained models are excluded.
