@@ -2,6 +2,16 @@
 
 Can a network intrusion detector make most decisions with a small set of NetFlow features? This project uses a mixture of experts (MoE) to rank 34 inputs, then searches the top 20 for a small subset to use in a first-stage decision tree. Only flows with an intermediate attack score go to a second-stage histogram gradient boosting model (HGB) using all 34 inputs.
 
+## Datasets
+
+[Download all four archives on GitHub Releases](https://github.com/khk0606/AI-and-Security-Tech-MoE-Annealing-IDS/releases/tag/datasets-v1) or run this command from the repository root with Python 3.12.
+
+```bash
+python3.12 datasets/download.py
+```
+
+The script verifies SHA-256 checksums, extracts the v2 CSV and keeps the v3 ZIPs in `data/`. Use `--version v2` or `--version v3` to download just one experiment. See [individual downloads and original sources](datasets/README.md).
+
 ## Architecture
 
 ![Variable-size feature search and two-stage inference for NF-UNSW-NB15-v2 fold 3](docs/architecture.svg)
@@ -77,4 +87,4 @@ All v3 models used NF-UNSW for training and calibration. The external datasets w
 | [Selective detector](moe_pipeline/selective_detector.py) | Apply the two-stage inference rule |
 | [Search baselines](moe_pipeline/search_baselines.py) | Random search and backward selection |
 
-The repository includes aggregate results and feature search histories. The raw datasets and trained models are excluded.
+The repository includes aggregate results and feature search histories. The dataset archives are hosted on GitHub Releases. Trained models are excluded.
